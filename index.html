@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Queres ser a minha Valentine?</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fce4ec; /* Rosa clarinho */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+        }
+
+        #card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #d81b60;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            height: 50px; /* Reserva espaço para o botão não fugir daqui */
+        }
+
+        button {
+            padding: 10px 25px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 10px;
+            border: none;
+            transition: transform 0.2s;
+        }
+
+        #yesBtn {
+            background-color: #ff4081;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #e0e0e0;
+            color: #333;
+            /* Importante para a movimentação */
+            position: relative; 
+            z-index: 10;
+        }
+
+        .success-content {
+            display: none;
+        }
+
+        img {
+            max-width: 300px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="card">
+        <div id="question-area">
+            <h1>Iasmina Carolina de Almeida Sacoor, queres ser a minha Valentine? ❤️</h1>
+            <div class="buttons">
+                <button id="yesBtn">SIM</button>
+                <button id="noBtn">NÃO</button>
+            </div>
+        </div>
+
+        <div id="success-area" class="success-content">
+            <h1>💖 YAY!!! 💖</h1>
+            <p>Melhor decisão de sempre! 🥰</p>
+            <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExeTc4cmI1N281bWh6azY3NHU3anNnMDZuYXVxZzk5NWpuOHpqY240ayZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/iVddRfGnwPd4TnZFpo/giphy.gif" alt="Celebration">
+            <p>Amo-te! ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const questionArea = document.getElementById('question-area');
+        const successArea = document.getElementById('success-area');
+
+        // Função para mover o botão NÃO
+        noBtn.addEventListener('mouseover', () => {
+            // Calcula largura e altura máxima disponível para o botão não sair do ecrã
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+            noBtn.style.position = 'fixed'; // 'fixed' faz com que ele fuja pelo ecrã todo
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        });
+
+        // Quando clica no SIM
+        yesBtn.addEventListener('click', () => {
+            questionArea.style.display = 'none';
+            successArea.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
